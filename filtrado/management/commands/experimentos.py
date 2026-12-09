@@ -36,6 +36,7 @@ from filtrado.procesamiento.pipeline import Parametros, procesar  # noqa: E402
 from filtrado.procesamiento.ruido import agregar_ruido  # noqa: E402
 
 PRINCIPAL = "img2"
+IMAGEN_ANILLADO = "img3"   # líneas rectas: el anillado se ve mejor
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 RUIDO_PERIODICO = [(30.0, 0.12, 0.2), (25.0, -0.25, 0.1)]
 COLORES = {"ideal": "#d1495b", "butterworth": "#2e86ab", "gaussiano": "#3d9970"}
@@ -228,10 +229,7 @@ class Command(BaseCommand):
                              "pie": "PSNR y SSIM medios en función de la frecuencia de corte (Butterworth n = 2)."}]}
 
     def sec_anillado(self, imgs):
-        def bordes_aislados(x):
-            d = np.abs(np.diff(a_gris(x["img"]).astype(float), axis=1))
-            return float(np.mean(d > 100) / (np.mean(d) + 1e-9))   # saltos fuertes vs. textura
-        i = max(imgs, key=bordes_aislados)
+        i = next((x for x in imgs if x["nombre"] == IMAGEN_ANILLADO), imgs[0])
         g = a_gris(i["img"])
         grad = (np.abs(np.diff(g.astype(float), axis=1)) > 100).sum(axis=1)   # fila con más bordes fuertes
         fila = int(np.argmax(grad[10:-10]) + 10)
@@ -265,7 +263,7 @@ class Command(BaseCommand):
         cols = ["Orden n", "PSNR (dB)", "SSIM"]
         mejor_n = max(filas, key=lambda f: float(f[1]))[0]
         return {"titulo": "3 · Anillado y orden del Butterworth",
-                "texto": f"Imagen «{i['nombre']}» (la de más bordes nítidos en proporción a su textura), D₀ = {D0}. El filtro ideal produce oscilaciones a ambos lados de "
+                "texto": f"Imagen «{i['nombre']}», D₀ = {D0} (un corte bajo, a propósito, para que el anillado se note). El filtro ideal produce oscilaciones a ambos lados de "
                          "cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de "
                          "parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). "
                          f"En la tabla, con ruido, el mejor PSNR se obtuvo con n = {mejor_n}. El oscurecimiento junto a los bordes de la "

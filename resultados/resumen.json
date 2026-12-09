@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-09 00:12",
+ "fecha": "2026-12-09 00:40",
  "fuente": "fotografías propias en fotos/",
  "lado": 256,
  "sigma": 20.0,
@@ -137,7 +137,7 @@
   },
   {
    "titulo": "3 · Anillado y orden del Butterworth",
-   "texto": "Imagen «img1» (la de más bordes nítidos en proporción a su textura), D₀ = 0.05. El filtro ideal produce oscilaciones a ambos lados de cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). En la tabla, con ruido, el mejor PSNR se obtuvo con n = 2. El oscurecimiento junto a los bordes de la imagen viene del relleno con ceros: cerca del borde el filtro promedia la imagen con el relleno.",
+   "texto": "Imagen «img3», D₀ = 0.05 (un corte bajo, a propósito, para que el anillado se note). El filtro ideal produce oscilaciones a ambos lados de cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). En la tabla, con ruido, el mejor PSNR se obtuvo con n = 2. El oscurecimiento junto a los bordes de la imagen viene del relleno con ceros: cerca del borde el filtro promedia la imagen con el relleno.",
    "tablas": [
     {
      "titulo": "Butterworth con ruido σ = 20, D₀ = 0.28",
@@ -149,53 +149,53 @@
      "filas": [
       [
        "1",
-       "27.47",
-       "0.6767"
+       "25.65",
+       "0.7414"
       ],
       [
        "2",
-       "27.62",
-       "0.6896"
+       "25.67",
+       "0.7502"
       ],
       [
        "3",
-       "27.42",
-       "0.6831"
+       "25.39",
+       "0.7428"
       ],
       [
        "4",
-       "27.23",
-       "0.6748"
+       "25.17",
+       "0.7351"
       ],
       [
        "5",
-       "27.09",
-       "0.6682"
+       "25.01",
+       "0.7286"
       ],
       [
        "6",
-       "26.99",
-       "0.6631"
+       "24.90",
+       "0.7236"
       ],
       [
        "7",
-       "26.91",
-       "0.6590"
+       "24.81",
+       "0.7195"
       ],
       [
        "8",
-       "26.85",
-       "0.6556"
+       "24.74",
+       "0.7161"
       ],
       [
        "9",
-       "26.80",
-       "0.6529"
+       "24.69",
+       "0.7134"
       ],
       [
        "10",
-       "26.76",
-       "0.6507"
+       "24.64",
+       "0.7111"
       ]
      ],
      "csv": "butterworth_orden.csv"
@@ -204,7 +204,7 @@
    "figuras": [
     {
      "archivo": "anillado.png",
-     "pie": "Resultados y perfil de intensidad sobre la fila 121 (línea discontinua)."
+     "pie": "Resultados y perfil de intensidad sobre la fila 82 (línea discontinua)."
     }
    ]
   },
