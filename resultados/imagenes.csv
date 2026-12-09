@@ -1,7 +1,7 @@
 Imagen,Formato del archivo,Tamaño original,Tamaño de trabajo,Tipo
-img1,JPEG,512×512,256×256,color
 img2,JPEG,512×512,256×256,color
+img1,JPEG,512×512,256×256,color
 img3,JPEG,512×512,256×256,color
 imgbn1,JPEG,1024×1024,256×256,B/N
 imgbn2,JPEG,1024×1024,256×256,B/N
-imgbn3,JPEG,512×512,256×256,B/N
+imgbn3,JPEG,3024×3024,256×256,B/N

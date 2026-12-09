@@ -45,7 +45,7 @@ function actualizarDemo() {
   $("#texto-filtro").textContent = TEXTO_FILTRO[demo.transicion];
   $("#texto-anillado").textContent =
     demo.transicion === "ideal"
-      ? `Con el filtro ideal fíjate en los halos paralelos a los bordes del fotógrafo: es el anillado. Parte imaginaria máxima en esta ejecución: ${r.maxImag.toExponential(1)}.`
+      ? `Con el filtro ideal fíjate en los halos paralelos a los bordes del gato: es el anillado. Parte imaginaria máxima en esta ejecución: ${r.maxImag.toExponential(1)}.`
       : `Parte imaginaria máxima en esta ejecución: ${r.maxImag.toExponential(1)}. Prueba el filtro ideal para ver el anillado.`;
   $("#d0-demo-val").textContent = `${num(demo.D0)} ciclos/píxel`;
 }
@@ -163,8 +163,8 @@ function demoColor(img) {
 // ───────────── Arranque ─────────────
 
 async function iniciar() {
-  const camara = await cargarImagen(RUTA("camara"), 256);
-  prepDemo = prepararEntrada(camara, parametrosDemo());
+  const gato = await cargarImagen(RUTA("foto_imgbn2"), 256);
+  prepDemo = prepararEntrada(gato, parametrosDemo());
   actualizarDemo();
   document.querySelectorAll(".paso").forEach((e) => e.addEventListener("click", () => elegirPaso(+e.dataset.paso)));
   document.querySelectorAll("#transicion-demo button").forEach((b) =>
@@ -179,7 +179,7 @@ async function iniciar() {
     if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; actualizarDemo(); }); }
   });
 
-  foto128 = await cargarImagen(RUTA("camara"), 128);
+  foto128 = await cargarImagen(RUTA("foto_imgbn2"), 128);
   const chips = $("#patrones");
   for (const p of PATRONES) {
     const b = document.createElement("button");
@@ -194,7 +194,7 @@ async function iniciar() {
   actualizarZona();
   $("#factor").addEventListener("input", actualizarZona);
 
-  demoFase(camara);
+  demoFase(gato);
   demoColor(await cargarImagen(RUTA("astronauta"), 256));
 }
 

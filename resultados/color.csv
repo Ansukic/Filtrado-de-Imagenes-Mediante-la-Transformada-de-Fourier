@@ -1,13 +1,13 @@
 Imagen,Tarea,Modo,PSNR (dB),SSIM,"Error de crominancia (RMS Cb,Cr)"
-img1,suavizado (ruido σ),RGB por canal,27.62,0.678,5.72
-img1,suavizado (ruido σ),solo Y (YCbCr),23.15,0.432,12.10
-img1,high-boost k=2,RGB por canal,21.67,0.786,5.52
-img1,high-boost k=2,solo Y (YCbCr),21.69,0.777,4.22
-img2,suavizado (ruido σ),RGB por canal,27.63,0.629,5.70
-img2,suavizado (ruido σ),solo Y (YCbCr),23.11,0.367,12.18
+img2,suavizado (ruido σ),RGB por canal,27.82,0.656,5.29
+img2,suavizado (ruido σ),solo Y (YCbCr),23.05,0.366,12.16
 img2,high-boost k=2,RGB por canal,22.73,0.834,2.66
 img2,high-boost k=2,solo Y (YCbCr),22.78,0.839,1.88
-img3,suavizado (ruido σ),RGB por canal,25.85,0.747,5.69
-img3,suavizado (ruido σ),solo Y (YCbCr),22.32,0.554,12.28
+img1,suavizado (ruido σ),RGB por canal,27.77,0.699,5.34
+img1,suavizado (ruido σ),solo Y (YCbCr),23.08,0.429,12.09
+img1,high-boost k=2,RGB por canal,21.67,0.786,5.52
+img1,high-boost k=2,solo Y (YCbCr),21.69,0.777,4.22
+img3,suavizado (ruido σ),RGB por canal,25.69,0.756,5.28
+img3,suavizado (ruido σ),solo Y (YCbCr),22.15,0.546,12.28
 img3,high-boost k=2,RGB por canal,18.24,0.774,2.08
 img3,high-boost k=2,solo Y (YCbCr),18.29,0.778,0.91

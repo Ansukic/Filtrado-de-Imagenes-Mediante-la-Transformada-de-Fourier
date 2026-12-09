@@ -1,10 +1,10 @@
 Imagen,Realce,Nitidez relativa,% píxeles saturados,SSIM vs original
-img1,high-boost k=0.5,1.31,0.3,0.970
-img1,high-boost k=1,1.62,1.9,0.909
-img1,high-boost k=2,2.16,6.0,0.780
 img2,high-boost k=0.5,1.34,0.4,0.979
 img2,high-boost k=1,1.68,1.6,0.934
 img2,high-boost k=2,2.26,4.9,0.837
+img1,high-boost k=0.5,1.31,0.3,0.970
+img1,high-boost k=1,1.62,1.9,0.909
+img1,high-boost k=2,2.16,6.0,0.780
 img3,high-boost k=0.5,1.33,3.8,0.966
 img3,high-boost k=1,1.66,6.4,0.900
 img3,high-boost k=2,2.21,13.2,0.776
@@ -14,6 +14,6 @@ imgbn1,high-boost k=2,2.25,8.0,0.796
 imgbn2,high-boost k=0.5,1.31,3.6,0.962
 imgbn2,high-boost k=1,1.60,7.7,0.891
 imgbn2,high-boost k=2,2.08,15.7,0.757
-imgbn3,high-boost k=0.5,1.35,2.0,0.953
-imgbn3,high-boost k=1,1.66,7.8,0.872
-imgbn3,high-boost k=2,2.14,19.5,0.733
+imgbn3,high-boost k=0.5,1.31,2.2,0.971
+imgbn3,high-boost k=1,1.61,4.0,0.912
+imgbn3,high-boost k=2,2.15,8.4,0.789

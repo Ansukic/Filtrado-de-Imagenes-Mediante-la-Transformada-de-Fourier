@@ -35,6 +35,7 @@ from filtrado.procesamiento.notch import detectar_picos  # noqa: E402
 from filtrado.procesamiento.pipeline import Parametros, procesar  # noqa: E402
 from filtrado.procesamiento.ruido import agregar_ruido  # noqa: E402
 
+PRINCIPAL = "img2"
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 RUIDO_PERIODICO = [(30.0, 0.12, 0.2), (25.0, -0.25, 0.1)]
 COLORES = {"ideal": "#d1495b", "butterworth": "#2e86ab", "gaussiano": "#3d9970"}
@@ -99,6 +100,8 @@ class Command(BaseCommand):
             red = resize(arr, (nh, nw) + arr.shape[2:], anti_aliasing=True, preserve_range=True)
             imgs.append({"nombre": r.stem, "img": a_uint8(red), "formato": formato,
                          "original": f"{w}×{h}", "trabajo": f"{nw}×{nh}", "color": arr.ndim == 3})
+        # La imagen principal (figuras de realce, color, notch y equivalencia) es img2.
+        imgs.sort(key=lambda i: i["nombre"] != PRINCIPAL)
         return imgs, fuente
 
     # ───────────────────────── experimentos ─────────────────────────

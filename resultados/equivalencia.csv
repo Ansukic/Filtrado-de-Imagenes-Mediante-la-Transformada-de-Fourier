@@ -1,10 +1,10 @@
 Comparación,Tipo,máx |Δ| (niveles),media |Δ|
-núcleo laplaciano,exacta,5.6e-13,4.9e-14
-núcleo sobel_x,exacta,6.4e-13,5.0e-14
-núcleo promedio_5x5,exacta,2.6e-13,3.0e-14
-núcleo gaussiano σ=2,exacta,4.3e-13,5.4e-14
-H gaussiano D₀=0.03 ↔ σ=5.31,muestreo de H,1.5e-02,2.5e-03
-H gaussiano D₀=0.05 ↔ σ=3.18,muestreo de H,6.1e-03,7.8e-04
-H gaussiano D₀=0.1 ↔ σ=1.59,muestreo de H,9.2e-03,8.4e-04
-H gaussiano D₀=0.2 ↔ σ=0.80,muestreo de H,1.1e+00,5.6e-02
-H gaussiano D₀=0.05 SIN relleno,convolución circular,1.0e+02,1.7e+00
+núcleo laplaciano,exacta,6.5e-13,4.8e-14
+núcleo sobel_x,exacta,7.9e-13,4.6e-14
+núcleo promedio_5x5,exacta,2.3e-13,3.0e-14
+núcleo gaussiano σ=2,exacta,4.5e-13,5.8e-14
+H gaussiano D₀=0.03 ↔ σ=5.31,muestreo de H,1.1e-02,1.7e-03
+H gaussiano D₀=0.05 ↔ σ=3.18,muestreo de H,4.5e-03,5.7e-04
+H gaussiano D₀=0.1 ↔ σ=1.59,muestreo de H,6.4e-03,6.4e-04
+H gaussiano D₀=0.2 ↔ σ=0.80,muestreo de H,9.7e-01,5.0e-02
+H gaussiano D₀=0.05 SIN relleno,convolución circular,9.9e+01,2.2e+00
