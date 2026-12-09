@@ -1,16 +1,16 @@
 {
- "fecha": "2026-12-06 18:12",
- "fuente": "imágenes de ejemplo (no había fotos en datos/fotos/)",
+ "fecha": "2026-12-08 22:25",
+ "fuente": "fotografías propias en fotos/",
  "lado": 256,
  "sigma": 20.0,
  "semilla": 0,
  "imagenes": [
-  "astronauta",
-  "cafe",
-  "camara",
-  "cesped",
-  "gato",
-  "ladrillo"
+  "img1",
+  "img2",
+  "img3",
+  "imgbn1",
+  "imgbn2",
+  "imgbn3"
  ],
  "secciones": [
   {
@@ -27,44 +27,44 @@
      ],
      "filas": [
       [
-       "astronauta",
-       "PNG",
-       "256×256",
+       "img1",
+       "JPEG",
+       "512×512",
        "256×256",
        "color"
       ],
       [
-       "cafe",
-       "PNG",
-       "256×171",
-       "256×171",
+       "img2",
+       "JPEG",
+       "512×512",
+       "256×256",
        "color"
       ],
       [
-       "camara",
-       "PNG",
+       "img3",
+       "JPEG",
+       "512×512",
        "256×256",
+       "color"
+      ],
+      [
+       "imgbn1",
+       "JPEG",
+       "1024×1024",
        "256×256",
        "B/N"
       ],
       [
-       "cesped",
-       "PNG",
-       "256×256",
+       "imgbn2",
+       "JPEG",
+       "1024×1024",
        "256×256",
        "B/N"
       ],
       [
-       "gato",
-       "PNG",
-       "256×170",
-       "256×170",
-       "color"
-      ],
-      [
-       "ladrillo",
-       "PNG",
-       "256×256",
+       "imgbn3",
+       "JPEG",
+       "512×512",
        "256×256",
        "B/N"
       ]
@@ -85,13 +85,13 @@
     },
     {
      "archivo": "espectros_ycbcr.png",
-     "pie": "astronauta: canales YCbCr y sus espectros. Fracción de la energía (sin el valor medio) en Y, Cb y Cr: 87.3 %, 4.0 %, 8.7 %. La luminancia concentra el detalle."
+     "pie": "img1: canales YCbCr y sus espectros. Fracción de la energía (sin el valor medio) en Y, Cb y Cr: 91.5 %, 4.7 %, 3.8 %. La luminancia concentra el detalle."
     }
    ]
   },
   {
    "titulo": "2 · Pasabajas: compromiso entre ruido y detalle",
-   "texto": "Imágenes en B/N con ruido gaussiano σ = 20 (PSNR medio de la entrada: 22.28 dB, SSIM 0.496). Un D₀ pequeño elimina ruido pero borra detalle; uno grande conserva detalle y ruido. El mejor PSNR medio lo dio el filtro gaussiano con D₀ = 0.240 (27.04 dB). Que el óptimo por SSIM no coincida con el óptimo por PSNR muestra por qué las métricas se usan junto a la inspección visual.",
+   "texto": "Imágenes en B/N con ruido gaussiano σ = 20 (PSNR medio de la entrada: 22.37 dB, SSIM 0.505). Un D₀ pequeño elimina ruido pero borra detalle; uno grande conserva detalle y ruido. El mejor PSNR medio lo dio el filtro gaussiano con D₀ = 0.260 (26.61 dB). Que el óptimo por SSIM no coincida con el óptimo por PSNR muestra por qué las métricas se usan junto a la inspección visual.",
    "tablas": [
     {
      "titulo": "Óptimos (promedio sobre las imágenes)",
@@ -106,23 +106,23 @@
       [
        "ideal",
        "0.280",
-       "25.81",
+       "25.24",
        "0.220",
-       "0.6834"
+       "0.6805"
       ],
       [
        "butterworth",
-       "0.260",
-       "27.03",
+       "0.280",
+       "26.55",
        "0.200",
-       "0.7534"
+       "0.7546"
       ],
       [
        "gaussiano",
-       "0.240",
-       "27.04",
-       "0.160",
-       "0.7533"
+       "0.260",
+       "26.61",
+       "0.180",
+       "0.7550"
       ]
      ],
      "csv": "pasabajas_vs_D0.csv"
@@ -137,10 +137,10 @@
   },
   {
    "titulo": "3 · Anillado y orden del Butterworth",
-   "texto": "Imagen «camara» (la de más bordes nítidos en proporción a su textura), D₀ = 0.05. El filtro ideal produce oscilaciones a ambos lados de cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). En la tabla, con ruido, el mejor PSNR se obtuvo con n = 2. El oscurecimiento junto a los bordes de la imagen viene del relleno con ceros: cerca del borde el filtro promedia la imagen con el relleno.",
+   "texto": "Imagen «img1» (la de más bordes nítidos en proporción a su textura), D₀ = 0.05. El filtro ideal produce oscilaciones a ambos lados de cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). En la tabla, con ruido, el mejor PSNR se obtuvo con n = 2. El oscurecimiento junto a los bordes de la imagen viene del relleno con ceros: cerca del borde el filtro promedia la imagen con el relleno.",
    "tablas": [
     {
-     "titulo": "Butterworth con ruido σ = 20, D₀ = 0.26",
+     "titulo": "Butterworth con ruido σ = 20, D₀ = 0.28",
      "columnas": [
       "Orden n",
       "PSNR (dB)",
@@ -149,53 +149,53 @@
      "filas": [
       [
        "1",
-       "27.09",
-       "0.6425"
+       "27.47",
+       "0.6767"
       ],
       [
        "2",
-       "27.27",
-       "0.6589"
+       "27.62",
+       "0.6896"
       ],
       [
        "3",
-       "27.07",
-       "0.6520"
+       "27.42",
+       "0.6831"
       ],
       [
        "4",
-       "26.89",
-       "0.6434"
+       "27.23",
+       "0.6748"
       ],
       [
        "5",
-       "26.76",
-       "0.6365"
+       "27.09",
+       "0.6682"
       ],
       [
        "6",
-       "26.66",
-       "0.6311"
+       "26.99",
+       "0.6631"
       ],
       [
        "7",
-       "26.58",
-       "0.6266"
+       "26.91",
+       "0.6590"
       ],
       [
        "8",
-       "26.52",
-       "0.6230"
+       "26.85",
+       "0.6556"
       ],
       [
        "9",
-       "26.47",
-       "0.6199"
+       "26.80",
+       "0.6529"
       ],
       [
        "10",
-       "26.44",
-       "0.6173"
+       "26.76",
+       "0.6507"
       ]
      ],
      "csv": "butterworth_orden.csv"
@@ -204,7 +204,7 @@
    "figuras": [
     {
      "archivo": "anillado.png",
-     "pie": "Resultados y perfil de intensidad sobre la fila 86 (línea discontinua)."
+     "pie": "Resultados y perfil de intensidad sobre la fila 121 (línea discontinua)."
     }
    ]
   },
@@ -222,130 +222,130 @@
      ],
      "filas": [
       [
-       "astronauta",
+       "img1",
        "high-boost k=0.5",
-       "1.24",
-       "14.6",
-       "0.974"
-      ],
-      [
-       "astronauta",
-       "high-boost k=1",
-       "1.47",
-       "17.7",
-       "0.925"
-      ],
-      [
-       "astronauta",
-       "high-boost k=2",
-       "1.85",
-       "23.6",
-       "0.824"
-      ],
-      [
-       "cafe",
-       "high-boost k=0.5",
-       "1.28",
-       "0.9",
+       "1.31",
+       "0.3",
        "0.970"
       ],
       [
-       "cafe",
+       "img1",
        "high-boost k=1",
-       "1.56",
-       "3.2",
-       "0.910"
+       "1.62",
+       "1.9",
+       "0.909"
       ],
       [
-       "cafe",
+       "img1",
        "high-boost k=2",
-       "2.06",
-       "7.1",
-       "0.784"
+       "2.16",
+       "6.0",
+       "0.780"
       ],
       [
-       "camara",
+       "img2",
        "high-boost k=0.5",
-       "1.35",
-       "1.1",
-       "0.973"
+       "1.34",
+       "0.4",
+       "0.979"
       ],
       [
-       "camara",
+       "img2",
        "high-boost k=1",
        "1.68",
-       "3.6",
-       "0.919"
+       "1.6",
+       "0.934"
       ],
       [
-       "camara",
+       "img2",
        "high-boost k=2",
-       "2.20",
-       "8.4",
-       "0.814"
+       "2.26",
+       "4.9",
+       "0.837"
       ],
       [
-       "cesped",
+       "img3",
        "high-boost k=0.5",
-       "1.39",
-       "0.3",
-       "0.946"
-      ],
-      [
-       "cesped",
-       "high-boost k=1",
-       "1.77",
-       "1.9",
-       "0.850"
-      ],
-      [
-       "cesped",
-       "high-boost k=2",
-       "2.42",
-       "8.8",
-       "0.689"
-      ],
-      [
-       "gato",
-       "high-boost k=0.5",
-       "1.29",
-       "0.1",
-       "0.973"
-      ],
-      [
-       "gato",
-       "high-boost k=1",
-       "1.60",
-       "0.7",
-       "0.917"
-      ],
-      [
-       "gato",
-       "high-boost k=2",
-       "2.17",
-       "2.2",
-       "0.795"
-      ],
-      [
-       "ladrillo",
-       "high-boost k=0.5",
-       "1.37",
-       "0.0",
+       "1.33",
+       "3.8",
        "0.966"
       ],
       [
-       "ladrillo",
+       "img3",
        "high-boost k=1",
-       "1.77",
-       "0.1",
-       "0.896"
+       "1.66",
+       "6.4",
+       "0.900"
       ],
       [
-       "ladrillo",
+       "img3",
        "high-boost k=2",
-       "2.54",
-       "2.3",
-       "0.743"
+       "2.21",
+       "13.2",
+       "0.776"
+      ],
+      [
+       "imgbn1",
+       "high-boost k=0.5",
+       "1.34",
+       "2.1",
+       "0.970"
+      ],
+      [
+       "imgbn1",
+       "high-boost k=1",
+       "1.66",
+       "4.3",
+       "0.912"
+      ],
+      [
+       "imgbn1",
+       "high-boost k=2",
+       "2.25",
+       "8.0",
+       "0.796"
+      ],
+      [
+       "imgbn2",
+       "high-boost k=0.5",
+       "1.31",
+       "3.6",
+       "0.962"
+      ],
+      [
+       "imgbn2",
+       "high-boost k=1",
+       "1.60",
+       "7.7",
+       "0.891"
+      ],
+      [
+       "imgbn2",
+       "high-boost k=2",
+       "2.08",
+       "15.7",
+       "0.757"
+      ],
+      [
+       "imgbn3",
+       "high-boost k=0.5",
+       "1.35",
+       "2.0",
+       "0.953"
+      ],
+      [
+       "imgbn3",
+       "high-boost k=1",
+       "1.66",
+       "7.8",
+       "0.872"
+      ],
+      [
+       "imgbn3",
+       "high-boost k=2",
+       "2.14",
+       "19.5",
+       "0.733"
       ]
      ],
      "csv": "realce.csv"
@@ -354,7 +354,7 @@
    "figuras": [
     {
      "archivo": "realce.png",
-     "pie": "astronauta: pasa altas (normalizado) y high-boost."
+     "pie": "img1: pasa altas (normalizado) y high-boost."
     }
    ]
   },
@@ -375,70 +375,70 @@
      ],
      "filas": [
       [
-       "astronauta",
+       "img1",
        "2",
        "(+0.121, +0.199); (+0.250, -0.102)",
-       "19.84",
-       "31.04",
-       "0.859",
-       "24.65",
-       "0.637"
+       "19.59",
+       "35.13",
+       "0.934",
+       "26.33",
+       "0.697"
       ],
       [
-       "cafe",
-       "2",
-       "(+0.123, +0.199); (+0.251, -0.102)",
-       "19.64",
-       "33.18",
-       "0.930",
-       "26.03",
-       "0.696"
-      ],
-      [
-       "camara",
-       "2",
-       "(+0.250, -0.102); (+0.121, +0.199)",
-       "19.71",
-       "33.50",
-       "0.894",
-       "25.50",
-       "0.651"
-      ],
-      [
-       "cesped",
+       "img2",
        "2",
        "(+0.121, +0.199); (+0.250, -0.102)",
-       "19.32",
-       "35.45",
-       "0.992",
-       "22.43",
-       "0.651"
+       "19.74",
+       "34.10",
+       "0.904",
+       "26.99",
+       "0.782"
       ],
       [
-       "gato",
-       "2",
-       "(+0.118, +0.199); (+0.253, -0.102)",
-       "19.34",
-       "35.78",
-       "0.973",
-       "27.56",
-       "0.779"
-      ],
-      [
-       "ladrillo",
+       "img3",
        "2",
        "(+0.250, -0.102); (+0.121, +0.199)",
-       "19.31",
-       "37.48",
-       "0.986",
-       "26.03",
-       "0.721"
+       "19.61",
+       "32.88",
+       "0.949",
+       "23.39",
+       "0.650"
+      ],
+      [
+       "imgbn1",
+       "2",
+       "(+0.250, -0.102); (+0.121, +0.199)",
+       "19.69",
+       "33.66",
+       "0.922",
+       "25.21",
+       "0.686"
+      ],
+      [
+       "imgbn2",
+       "2",
+       "(+0.250, -0.102); (+0.121, +0.199)",
+       "19.75",
+       "32.51",
+       "0.923",
+       "24.34",
+       "0.672"
+      ],
+      [
+       "imgbn3",
+       "2",
+       "(+0.121, +0.199); (+0.250, -0.102)",
+       "19.66",
+       "33.10",
+       "0.960",
+       "22.63",
+       "0.657"
       ]
      ],
      "csv": "notch.csv"
     },
     {
-     "titulo": "PSNR (dB) del notch en «astronauta» según el radio de las muescas",
+     "titulo": "PSNR (dB) del notch en «img1» según el radio de las muescas",
      "columnas": [
       "",
       "radio 0.01",
@@ -449,17 +449,17 @@
      "filas": [
       [
        "con relleno",
-       "30.13",
-       "31.04",
-       "31.22",
-       "30.75"
+       "33.05",
+       "35.13",
+       "35.79",
+       "35.39"
       ],
       [
        "sin relleno",
-       "29.31",
-       "30.48",
-       "30.80",
-       "30.47"
+       "31.37",
+       "33.62",
+       "34.53",
+       "34.64"
       ]
      ],
      "csv": "notch_radio.csv"
@@ -487,56 +487,56 @@
       [
        "núcleo laplaciano",
        "exacta",
-       "5.5e-13",
-       "5.3e-14"
+       "5.6e-13",
+       "4.9e-14"
       ],
       [
        "núcleo sobel_x",
        "exacta",
-       "7.1e-13",
-       "5.9e-14"
+       "6.4e-13",
+       "5.0e-14"
       ],
       [
        "núcleo promedio_5x5",
        "exacta",
-       "2.0e-13",
-       "2.9e-14"
+       "2.6e-13",
+       "3.0e-14"
       ],
       [
        "núcleo gaussiano σ=2",
        "exacta",
-       "4.5e-13",
-       "5.7e-14"
+       "4.3e-13",
+       "5.4e-14"
       ],
       [
        "H gaussiano D₀=0.03 ↔ σ=5.31",
        "muestreo de H",
        "1.5e-02",
-       "3.4e-03"
+       "2.5e-03"
       ],
       [
        "H gaussiano D₀=0.05 ↔ σ=3.18",
        "muestreo de H",
-       "9.2e-03",
-       "1.2e-03"
+       "6.1e-03",
+       "7.8e-04"
       ],
       [
        "H gaussiano D₀=0.1 ↔ σ=1.59",
        "muestreo de H",
-       "1.2e-02",
-       "1.4e-03"
+       "9.2e-03",
+       "8.4e-04"
       ],
       [
        "H gaussiano D₀=0.2 ↔ σ=0.80",
        "muestreo de H",
-       "8.0e-01",
-       "5.1e-02"
+       "1.1e+00",
+       "5.6e-02"
       ],
       [
        "H gaussiano D₀=0.05 SIN relleno",
        "convolución circular",
        "1.0e+02",
-       "2.1e+00"
+       "1.7e+00"
       ]
      ],
      "csv": "equivalencia.csv"
@@ -559,100 +559,100 @@
      ],
      "filas": [
       [
-       "astronauta",
+       "img1",
        "suavizado (ruido σ)",
        "RGB por canal",
-       "26.88",
-       "0.714",
-       "5.25"
+       "27.62",
+       "0.678",
+       "5.72"
       ],
       [
-       "astronauta",
+       "img1",
        "suavizado (ruido σ)",
        "solo Y (YCbCr)",
-       "22.89",
-       "0.517",
-       "11.73"
+       "23.15",
+       "0.432",
+       "12.10"
       ],
       [
-       "astronauta",
+       "img1",
        "high-boost k=2",
        "RGB por canal",
-       "20.35",
-       "0.828",
-       "5.79"
+       "21.67",
+       "0.786",
+       "5.52"
       ],
       [
-       "astronauta",
-       "high-boost k=2",
-       "solo Y (YCbCr)",
-       "20.44",
-       "0.826",
-       "3.35"
-      ],
-      [
-       "cafe",
-       "suavizado (ruido σ)",
-       "RGB por canal",
-       "27.33",
-       "0.689",
-       "5.50"
-      ],
-      [
-       "cafe",
-       "suavizado (ruido σ)",
-       "solo Y (YCbCr)",
-       "22.99",
-       "0.433",
-       "11.99"
-      ],
-      [
-       "cafe",
-       "high-boost k=2",
-       "RGB por canal",
-       "21.64",
-       "0.790",
-       "6.58"
-      ],
-      [
-       "cafe",
+       "img1",
        "high-boost k=2",
        "solo Y (YCbCr)",
-       "21.45",
-       "0.775",
-       "4.34"
+       "21.69",
+       "0.777",
+       "4.22"
       ],
       [
-       "gato",
+       "img2",
        "suavizado (ruido σ)",
        "RGB por canal",
-       "27.98",
-       "0.728",
-       "5.49"
+       "27.63",
+       "0.629",
+       "5.70"
       ],
       [
-       "gato",
+       "img2",
        "suavizado (ruido σ)",
+       "solo Y (YCbCr)",
+       "23.11",
+       "0.367",
+       "12.18"
+      ],
+      [
+       "img2",
+       "high-boost k=2",
+       "RGB por canal",
+       "22.73",
+       "0.834",
+       "2.66"
+      ],
+      [
+       "img2",
+       "high-boost k=2",
        "solo Y (YCbCr)",
        "22.78",
-       "0.442",
-       "12.76"
+       "0.839",
+       "1.88"
       ],
       [
-       "gato",
+       "img3",
+       "suavizado (ruido σ)",
+       "RGB por canal",
+       "25.85",
+       "0.747",
+       "5.69"
+      ],
+      [
+       "img3",
+       "suavizado (ruido σ)",
+       "solo Y (YCbCr)",
+       "22.32",
+       "0.554",
+       "12.28"
+      ],
+      [
+       "img3",
        "high-boost k=2",
        "RGB por canal",
-       "21.92",
-       "0.793",
-       "3.32"
+       "18.24",
+       "0.774",
+       "2.08"
       ],
       [
-       "gato",
+       "img3",
        "high-boost k=2",
        "solo Y (YCbCr)",
-       "21.90",
-       "0.797",
-       "1.71"
+       "18.29",
+       "0.778",
+       "0.91"
       ]
      ],
      "csv": "color.csv"
@@ -661,7 +661,7 @@
    "figuras": [
     {
      "archivo": "color.png",
-     "pie": "astronauta: suavizado (D₀ = 0.24) y realce, por canal RGB y solo en la luminancia."
+     "pie": "img1: suavizado (D₀ = 0.26) y realce, por canal RGB y solo en la luminancia."
     }
    ]
   }

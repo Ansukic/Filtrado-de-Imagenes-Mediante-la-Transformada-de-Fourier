@@ -1,7 +1,7 @@
 Imagen,Formato del archivo,Tamaño original,Tamaño de trabajo,Tipo
-astronauta,PNG,256×256,256×256,color
-cafe,PNG,256×171,256×171,color
-camara,PNG,256×256,256×256,B/N
-cesped,PNG,256×256,256×256,B/N
-gato,PNG,256×170,256×170,color
-ladrillo,PNG,256×256,256×256,B/N
+img1,JPEG,512×512,256×256,color
+img2,JPEG,512×512,256×256,color
+img3,JPEG,512×512,256×256,color
+imgbn1,JPEG,1024×1024,256×256,B/N
+imgbn2,JPEG,1024×1024,256×256,B/N
+imgbn3,JPEG,512×512,256×256,B/N

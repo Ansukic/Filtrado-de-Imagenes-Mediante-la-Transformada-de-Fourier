@@ -87,8 +87,12 @@ class Command(BaseCommand):
             formato = pil.format
             pil = ImageOps.exif_transpose(pil)
             arr = np.array(pil.convert("L") if pil.mode in ("L", "I", "I;16", "1") else pil.convert("RGB"))
-            if arr.ndim == 3 and np.array_equal(arr[..., 0], arr[..., 1]) and np.array_equal(arr[..., 1], arr[..., 2]):
-                arr = arr[..., 0]
+            if arr.ndim == 3:
+                # B/N guardado como RGB: la compresión JPEG deja diferencias de unos pocos niveles entre canales
+                a = arr.astype(float)
+                croma = (abs(a[..., 0] - a[..., 1]) + abs(a[..., 1] - a[..., 2]) + abs(a[..., 0] - a[..., 2])).mean() / 3
+                if croma < 2.0:
+                    arr = np.round(a @ np.array([0.299, 0.587, 0.114])).astype(np.uint8)
             h, w = arr.shape[:2]
             s = min(1.0, lado / max(h, w))
             nh, nw = round(h * s), round(w * s)

@@ -1,13 +1,13 @@
 Imagen,Tarea,Modo,PSNR (dB),SSIM,"Error de crominancia (RMS Cb,Cr)"
-astronauta,suavizado (ruido σ),RGB por canal,26.88,0.714,5.25
-astronauta,suavizado (ruido σ),solo Y (YCbCr),22.89,0.517,11.73
-astronauta,high-boost k=2,RGB por canal,20.35,0.828,5.79
-astronauta,high-boost k=2,solo Y (YCbCr),20.44,0.826,3.35
-cafe,suavizado (ruido σ),RGB por canal,27.33,0.689,5.50
-cafe,suavizado (ruido σ),solo Y (YCbCr),22.99,0.433,11.99
-cafe,high-boost k=2,RGB por canal,21.64,0.790,6.58
-cafe,high-boost k=2,solo Y (YCbCr),21.45,0.775,4.34
-gato,suavizado (ruido σ),RGB por canal,27.98,0.728,5.49
-gato,suavizado (ruido σ),solo Y (YCbCr),22.78,0.442,12.76
-gato,high-boost k=2,RGB por canal,21.92,0.793,3.32
-gato,high-boost k=2,solo Y (YCbCr),21.90,0.797,1.71
+img1,suavizado (ruido σ),RGB por canal,27.62,0.678,5.72
+img1,suavizado (ruido σ),solo Y (YCbCr),23.15,0.432,12.10
+img1,high-boost k=2,RGB por canal,21.67,0.786,5.52
+img1,high-boost k=2,solo Y (YCbCr),21.69,0.777,4.22
+img2,suavizado (ruido σ),RGB por canal,27.63,0.629,5.70
+img2,suavizado (ruido σ),solo Y (YCbCr),23.11,0.367,12.18
+img2,high-boost k=2,RGB por canal,22.73,0.834,2.66
+img2,high-boost k=2,solo Y (YCbCr),22.78,0.839,1.88
+img3,suavizado (ruido σ),RGB por canal,25.85,0.747,5.69
+img3,suavizado (ruido σ),solo Y (YCbCr),22.32,0.554,12.28
+img3,high-boost k=2,RGB por canal,18.24,0.774,2.08
+img3,high-boost k=2,solo Y (YCbCr),18.29,0.778,0.91

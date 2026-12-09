@@ -1,42 +1,42 @@
 [
  {
-  "clave": "camara",
-  "descripcion": "Fotógrafo (B/N): bordes marcados",
+  "clave": "foto_img1",
+  "descripcion": "Pasillo de ladrillo (color): bordes y patrones",
+  "ancho": 256,
+  "alto": 256,
+  "color": true
+ },
+ {
+  "clave": "foto_img2",
+  "descripcion": "Atardecer (color): zonas suaves y siluetas",
+  "ancho": 256,
+  "alto": 256,
+  "color": true
+ },
+ {
+  "clave": "foto_img3",
+  "descripcion": "Edificio (color): líneas rectas",
+  "ancho": 256,
+  "alto": 256,
+  "color": true
+ },
+ {
+  "clave": "foto_imgbn1",
+  "descripcion": "Iglesia (B/N): bordes y detalle",
   "ancho": 256,
   "alto": 256,
   "color": false
  },
  {
-  "clave": "astronauta",
-  "descripcion": "Astronauta (color): bordes y zonas suaves",
-  "ancho": 256,
-  "alto": 256,
-  "color": true
- },
- {
-  "clave": "gato",
-  "descripcion": "Gato (color): textura de pelo",
-  "ancho": 256,
-  "alto": 170,
-  "color": true
- },
- {
-  "clave": "ladrillo",
-  "descripcion": "Ladrillo (B/N): patrón repetitivo",
+  "clave": "foto_imgbn2",
+  "descripcion": "Gato (B/N): textura de pelo",
   "ancho": 256,
   "alto": 256,
   "color": false
  },
  {
-  "clave": "cafe",
-  "descripcion": "Café (color): escena suave",
-  "ancho": 256,
-  "alto": 171,
-  "color": true
- },
- {
-  "clave": "cesped",
-  "descripcion": "Césped (B/N): textura fina",
+  "clave": "foto_imgbn3",
+  "descripcion": "Interior con luces (B/N): detalle fino",
   "ancho": 256,
   "alto": 256,
   "color": false
