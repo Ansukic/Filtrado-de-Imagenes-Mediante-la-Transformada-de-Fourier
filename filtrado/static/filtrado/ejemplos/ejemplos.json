@@ -1,0 +1,44 @@
+[
+ {
+  "clave": "camara",
+  "descripcion": "Fotógrafo (B/N): bordes marcados",
+  "ancho": 256,
+  "alto": 256,
+  "color": false
+ },
+ {
+  "clave": "astronauta",
+  "descripcion": "Astronauta (color): bordes y zonas suaves",
+  "ancho": 256,
+  "alto": 256,
+  "color": true
+ },
+ {
+  "clave": "gato",
+  "descripcion": "Gato (color): textura de pelo",
+  "ancho": 256,
+  "alto": 170,
+  "color": true
+ },
+ {
+  "clave": "ladrillo",
+  "descripcion": "Ladrillo (B/N): patrón repetitivo",
+  "ancho": 256,
+  "alto": 256,
+  "color": false
+ },
+ {
+  "clave": "cafe",
+  "descripcion": "Café (color): escena suave",
+  "ancho": 256,
+  "alto": 171,
+  "color": true
+ },
+ {
+  "clave": "cesped",
+  "descripcion": "Césped (B/N): textura fina",
+  "ancho": 256,
+  "alto": 256,
+  "color": false
+ }
+]

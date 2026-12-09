@@ -1,0 +1,195 @@
+{% extends "filtrado/base.html" %}
+{% load static %}
+{% block titulo %}Laboratorio · Filtrado de imágenes con Fourier{% endblock %}
+{% block contenido %}
+<section class="celda compacta g-durazno" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap">
+  <div>
+    <span class="etiqueta" style="margin-bottom:.4rem">Laboratorio</span>
+    <h2 style="margin:0">Filtra tu propia imagen</h2>
+  </div>
+  <p class="nota" style="margin:0;max-width:52ch;color:rgba(0,0,0,.65)">Elige una imagen, agrégale ruido y ajusta el filtro: todo se recalcula al instante en tu navegador. Haz clic en el espectro para ver coordenadas o, en modo notch, para poner muescas.</p>
+</section>
+<div class="fila lab">
+  <aside class="celda lateral" id="controles">
+    <div class="lateral-dentro">
+    <details open>
+      <summary>1 · Imagen</summary>
+      <div>
+        <div class="control">
+          <label for="ejemplo">Imagen de ejemplo</label>
+          <select id="ejemplo"></select>
+        </div>
+        <div class="control">
+          <label for="archivo">…o carga la tuya</label>
+          <input type="file" id="archivo" accept="image/*">
+          <p class="nota" style="margin:.3rem 0 0">Se procesa solo en este navegador; no se envía a ningún servidor. Usa el archivo original, sin recomprimir.</p>
+        </div>
+        <div class="control">
+          <label for="lado">Tamaño de trabajo (lado mayor) <output id="lado-val"></output></label>
+          <select id="lado">
+            <option value="128">128 px (rápido)</option>
+            <option value="192">192 px</option>
+            <option value="256" selected>256 px</option>
+            <option value="384">384 px (lento)</option>
+          </select>
+        </div>
+        <div class="control">
+          <div class="titulo">Trabajar en</div>
+          <div class="chips" id="modo">
+            <button data-v="gris" class="activo">Blanco y negro</button>
+            <button data-v="luminancia">Color · luminancia Y</button>
+            <button data-v="rgb">Color · canales RGB</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>2 · Ruido agregado</summary>
+      <div>
+        <div class="control">
+          <label for="sigma">Gaussiano σ <output id="sigma-val"></output></label>
+          <input type="range" id="sigma" min="0" max="50" step="1" value="0">
+        </div>
+        <div class="subgrupo">
+          <div class="titulo etiqueta" style="margin-bottom:.4rem">Periódico · A·sin(2π(u₀·fila + v₀·col))</div>
+          <div class="control"><label for="A1">Amplitud A₁ <output id="A1-val"></output></label><input type="range" id="A1" min="0" max="60" step="1" value="0"></div>
+          <div class="control"><label for="u1">u₀ <output id="u1-val"></output></label><input type="range" id="u1" min="-0.45" max="0.45" step="0.005" value="0.12"></div>
+          <div class="control"><label for="v1">v₀ <output id="v1-val"></output></label><input type="range" id="v1" min="-0.45" max="0.45" step="0.005" value="0.2"></div>
+        </div>
+        <div class="subgrupo">
+          <div class="control"><label for="A2">Amplitud A₂ <output id="A2-val"></output></label><input type="range" id="A2" min="0" max="60" step="1" value="0"></div>
+          <div class="control"><label for="u2">u₀ <output id="u2-val"></output></label><input type="range" id="u2" min="-0.45" max="0.45" step="0.005" value="-0.25"></div>
+          <div class="control"><label for="v2">v₀ <output id="v2-val"></output></label><input type="range" id="v2" min="-0.45" max="0.45" step="0.005" value="0.1"></div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>3 · Filtro</summary>
+      <div>
+        <div class="control">
+          <div class="titulo">Tipo</div>
+          <div class="chips" id="filtro">
+            <button data-v="pasabajas" class="activo">Pasabajas</button>
+            <button data-v="pasaaltas">Pasa altas</button>
+            <button data-v="highboost">High-boost</button>
+            <button data-v="notch">Notch</button>
+          </div>
+        </div>
+        <div class="control">
+          <div class="titulo">Transición</div>
+          <div class="chips" id="transicion">
+            <button data-v="ideal">Ideal</button>
+            <button data-v="butterworth">Butterworth</button>
+            <button data-v="gaussiano" class="activo">Gaussiana</button>
+          </div>
+        </div>
+        <div class="control" data-solo="pasabajas pasaaltas highboost">
+          <label for="D0">Frecuencia de corte D₀ <output id="D0-val"></output></label>
+          <input type="range" id="D0" min="0.005" max="0.5" step="0.005" value="0.1">
+        </div>
+        <div class="control" data-solo-t="butterworth">
+          <label for="n">Orden n <output id="n-val"></output></label>
+          <input type="range" id="n" min="1" max="10" step="1" value="2">
+        </div>
+        <div class="control" data-solo="highboost">
+          <label for="k">Ganancia k <output id="k-val"></output></label>
+          <input type="range" id="k" min="0" max="4" step="0.1" value="1">
+        </div>
+        <div data-solo="notch">
+          <div class="control">
+            <label for="radio">Radio de cada muesca <output id="radio-val"></output></label>
+            <input type="range" id="radio" min="0.005" max="0.08" step="0.001" value="0.02">
+          </div>
+          <div class="control">
+            <label for="umbral">Umbral de detección <output id="umbral-val"></output></label>
+            <input type="range" id="umbral" min="1" max="6" step="0.1" value="2.5">
+          </div>
+          <label class="check" style="margin-bottom:.6rem"><input type="checkbox" id="ejes" checked> Ignorar picos sobre los ejes</label>
+          <div style="display:flex; gap:.5rem">
+            <button class="boton chico" id="detectar">Detectar picos</button>
+            <button class="boton sec chico" id="borrar">Borrar muescas</button>
+          </div>
+          <p class="nota" style="margin:.5rem 0 0">También puedes hacer clic sobre el espectro para agregar o quitar una muesca (se agrega su simétrica).</p>
+          <ul class="lista-picos" id="lista-picos"></ul>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>4 · Opciones</summary>
+      <div>
+        <label class="check" style="margin-bottom:.7rem"><input type="checkbox" id="relleno" checked> Relleno con ceros (2M × 2N)</label>
+        <div class="control">
+          <label for="ajuste">Ajuste a 0–255</label>
+          <select id="ajuste">
+            <option value="auto">Automático (normalizar solo en pasa altas)</option>
+            <option value="recortar">Recortar valores fuera de rango</option>
+            <option value="normalizar">Normalizar mín–máx</option>
+          </select>
+        </div>
+      </div>
+    </details>
+    </div>
+  </aside>
+
+  <section class="columna-lab">
+    <div class="rejilla">
+      <figure>
+        <h4>Entrada <span id="tam-entrada"></span></h4>
+        <div class="lienzo"><canvas class="img" id="c-entrada"></canvas><canvas class="capa" id="c-entrada-linea"></canvas></div>
+      </figure>
+      <figure>
+        <h4>Espectro log(1 + |F|) <span id="tam-espectro"></span></h4>
+        <div class="lienzo"><canvas class="img" id="espectro-entrada"></canvas><canvas class="capa" id="c-marcas"></canvas><div class="coord" id="coord" hidden></div></div>
+      </figure>
+      <figure>
+        <h4>Filtro H(u, v) <span id="rango-H"></span></h4>
+        <canvas class="img" id="c-H"></canvas>
+      </figure>
+      <figure>
+        <h4>Espectro filtrado log(1 + |H·F|)</h4>
+        <canvas class="img" id="c-espectro-filtrado"></canvas>
+      </figure>
+      <figure>
+        <h4>Resultado <a href="#" id="descargar" style="font-size:.75rem">descargar PNG</a></h4>
+        <div class="lienzo"><canvas class="img" id="c-salida"></canvas><canvas class="capa" id="c-salida-linea"></canvas></div>
+      </figure>
+      <figure>
+        <h4>Calidad frente a la original limpia</h4>
+        <div class="metricas" id="metricas"></div>
+        <p class="nota" style="margin:.6rem 0 .3rem">Debajo, el valor de la entrada con ruido; en verde si el filtro mejoró.</p>
+        <div class="estado" id="estado"></div>
+      </figure>
+    </div>
+
+    <div class="celda compacta perfil">
+      <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:baseline">
+        <h3 style="margin:0;font-size:1.3rem">Perfil de intensidad · fila <span id="fila-val"></span></h3>
+        <span class="nota">Haz clic sobre la entrada o el resultado para elegir la fila (útil para ver el anillado).</span>
+      </div>
+      <div class="leyenda" style="margin:.5rem 0">
+        <span><i style="background:#9a9a9a"></i>Original limpia</span>
+        <span><i style="background:#7fb0e0"></i>Entrada</span>
+        <span><i style="background:#e2725b"></i>Resultado</span>
+      </div>
+      <canvas id="c-perfil"></canvas>
+    </div>
+
+    <div class="celda compacta" id="equivalencia" hidden>
+      <div style="display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 .3rem">Equivalencia con la convolución espacial</h3>
+          <p class="nota" style="margin:0">El pasabajas gaussiano exp(−D²/2D₀²) corresponde a convolucionar con una gaussiana de σ = 1/(2π D₀) píxeles.</p>
+        </div>
+        <button class="boton chico" id="comparar-esp">Comparar</button>
+      </div>
+      <p id="equiv-res" class="mono" style="margin:.7rem 0 0"></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'filtrado/js/laboratorio.js' %}"></script>
+{% endblock %}

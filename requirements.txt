@@ -1,0 +1,6 @@
+Django>=5.0
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+matplotlib>=3.8
+Pillow>=10.0

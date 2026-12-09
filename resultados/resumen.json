@@ -1,0 +1,669 @@
+{
+ "fecha": "2026-12-06 18:12",
+ "fuente": "imágenes de ejemplo (no había fotos en datos/fotos/)",
+ "lado": 256,
+ "sigma": 20.0,
+ "semilla": 0,
+ "imagenes": [
+  "astronauta",
+  "cafe",
+  "camara",
+  "cesped",
+  "gato",
+  "ladrillo"
+ ],
+ "secciones": [
+  {
+   "titulo": "0 · Conjunto de imágenes",
+   "texto": "Formato de cada archivo (riesgo 3: la compresión JPEG del celular puede dejar artefactos de bloques de 8×8 que aparecen en el espectro como picos periódicos). Las imágenes se reducen al tamaño de trabajo con filtro antialiasing.",
+   "tablas": [
+    {
+     "columnas": [
+      "Imagen",
+      "Formato del archivo",
+      "Tamaño original",
+      "Tamaño de trabajo",
+      "Tipo"
+     ],
+     "filas": [
+      [
+       "astronauta",
+       "PNG",
+       "256×256",
+       "256×256",
+       "color"
+      ],
+      [
+       "cafe",
+       "PNG",
+       "256×171",
+       "256×171",
+       "color"
+      ],
+      [
+       "camara",
+       "PNG",
+       "256×256",
+       "256×256",
+       "B/N"
+      ],
+      [
+       "cesped",
+       "PNG",
+       "256×256",
+       "256×256",
+       "B/N"
+      ],
+      [
+       "gato",
+       "PNG",
+       "256×170",
+       "256×170",
+       "color"
+      ],
+      [
+       "ladrillo",
+       "PNG",
+       "256×256",
+       "256×256",
+       "B/N"
+      ]
+     ],
+     "csv": "imagenes.csv"
+    }
+   ],
+   "figuras": []
+  },
+  {
+   "titulo": "1 · Espectros de magnitud",
+   "texto": "Objetivo 1: relacionar las regiones del espectro con las características de la imagen.",
+   "tablas": [],
+   "figuras": [
+    {
+     "archivo": "espectros.png",
+     "pie": "Espectros centrados. La cruz sobre los ejes de la columna central viene de la discontinuidad entre bordes opuestos (la DFT supone la imagen periódica); desaparece al aplicar una ventana de Hann, lo que confirma que no es contenido real."
+    },
+    {
+     "archivo": "espectros_ycbcr.png",
+     "pie": "astronauta: canales YCbCr y sus espectros. Fracción de la energía (sin el valor medio) en Y, Cb y Cr: 87.3 %, 4.0 %, 8.7 %. La luminancia concentra el detalle."
+    }
+   ]
+  },
+  {
+   "titulo": "2 · Pasabajas: compromiso entre ruido y detalle",
+   "texto": "Imágenes en B/N con ruido gaussiano σ = 20 (PSNR medio de la entrada: 22.28 dB, SSIM 0.496). Un D₀ pequeño elimina ruido pero borra detalle; uno grande conserva detalle y ruido. El mejor PSNR medio lo dio el filtro gaussiano con D₀ = 0.240 (27.04 dB). Que el óptimo por SSIM no coincida con el óptimo por PSNR muestra por qué las métricas se usan junto a la inspección visual.",
+   "tablas": [
+    {
+     "titulo": "Óptimos (promedio sobre las imágenes)",
+     "columnas": [
+      "Transición",
+      "D₀ óptimo (PSNR)",
+      "PSNR máx (dB)",
+      "D₀ óptimo (SSIM)",
+      "SSIM máx"
+     ],
+     "filas": [
+      [
+       "ideal",
+       "0.280",
+       "25.81",
+       "0.220",
+       "0.6834"
+      ],
+      [
+       "butterworth",
+       "0.260",
+       "27.03",
+       "0.200",
+       "0.7534"
+      ],
+      [
+       "gaussiano",
+       "0.240",
+       "27.04",
+       "0.160",
+       "0.7533"
+      ]
+     ],
+     "csv": "pasabajas_vs_D0.csv"
+    }
+   ],
+   "figuras": [
+    {
+     "archivo": "pasabajas_vs_D0.png",
+     "pie": "PSNR y SSIM medios en función de la frecuencia de corte (Butterworth n = 2)."
+    }
+   ]
+  },
+  {
+   "titulo": "3 · Anillado y orden del Butterworth",
+   "texto": "Imagen «camara» (la de más bordes nítidos en proporción a su textura), D₀ = 0.05. El filtro ideal produce oscilaciones a ambos lados de cada borde (fenómeno de Gibbs); el gaussiano no, porque su respuesta al impulso es positiva. El Butterworth pasa de parecerse al gaussiano (n bajo) a parecerse al ideal (n alto). En la tabla, con ruido, el mejor PSNR se obtuvo con n = 2. El oscurecimiento junto a los bordes de la imagen viene del relleno con ceros: cerca del borde el filtro promedia la imagen con el relleno.",
+   "tablas": [
+    {
+     "titulo": "Butterworth con ruido σ = 20, D₀ = 0.26",
+     "columnas": [
+      "Orden n",
+      "PSNR (dB)",
+      "SSIM"
+     ],
+     "filas": [
+      [
+       "1",
+       "27.09",
+       "0.6425"
+      ],
+      [
+       "2",
+       "27.27",
+       "0.6589"
+      ],
+      [
+       "3",
+       "27.07",
+       "0.6520"
+      ],
+      [
+       "4",
+       "26.89",
+       "0.6434"
+      ],
+      [
+       "5",
+       "26.76",
+       "0.6365"
+      ],
+      [
+       "6",
+       "26.66",
+       "0.6311"
+      ],
+      [
+       "7",
+       "26.58",
+       "0.6266"
+      ],
+      [
+       "8",
+       "26.52",
+       "0.6230"
+      ],
+      [
+       "9",
+       "26.47",
+       "0.6199"
+      ],
+      [
+       "10",
+       "26.44",
+       "0.6173"
+      ]
+     ],
+     "csv": "butterworth_orden.csv"
+    }
+   ],
+   "figuras": [
+    {
+     "archivo": "anillado.png",
+     "pie": "Resultados y perfil de intensidad sobre la fila 86 (línea discontinua)."
+    }
+   ]
+  },
+  {
+   "titulo": "4 · Pasa altas y high-boost",
+   "texto": "Nitidez = gradiente medio (Sobel) relativo a la original. El high-boost suma k veces el pasa altas: aumenta la nitidez pero también satura píxeles en 0 o 255 y amplifica el ruido. Aquí no hay imagen «correcta», así que se evalúa visualmente.",
+   "tablas": [
+    {
+     "columnas": [
+      "Imagen",
+      "Realce",
+      "Nitidez relativa",
+      "% píxeles saturados",
+      "SSIM vs original"
+     ],
+     "filas": [
+      [
+       "astronauta",
+       "high-boost k=0.5",
+       "1.24",
+       "14.6",
+       "0.974"
+      ],
+      [
+       "astronauta",
+       "high-boost k=1",
+       "1.47",
+       "17.7",
+       "0.925"
+      ],
+      [
+       "astronauta",
+       "high-boost k=2",
+       "1.85",
+       "23.6",
+       "0.824"
+      ],
+      [
+       "cafe",
+       "high-boost k=0.5",
+       "1.28",
+       "0.9",
+       "0.970"
+      ],
+      [
+       "cafe",
+       "high-boost k=1",
+       "1.56",
+       "3.2",
+       "0.910"
+      ],
+      [
+       "cafe",
+       "high-boost k=2",
+       "2.06",
+       "7.1",
+       "0.784"
+      ],
+      [
+       "camara",
+       "high-boost k=0.5",
+       "1.35",
+       "1.1",
+       "0.973"
+      ],
+      [
+       "camara",
+       "high-boost k=1",
+       "1.68",
+       "3.6",
+       "0.919"
+      ],
+      [
+       "camara",
+       "high-boost k=2",
+       "2.20",
+       "8.4",
+       "0.814"
+      ],
+      [
+       "cesped",
+       "high-boost k=0.5",
+       "1.39",
+       "0.3",
+       "0.946"
+      ],
+      [
+       "cesped",
+       "high-boost k=1",
+       "1.77",
+       "1.9",
+       "0.850"
+      ],
+      [
+       "cesped",
+       "high-boost k=2",
+       "2.42",
+       "8.8",
+       "0.689"
+      ],
+      [
+       "gato",
+       "high-boost k=0.5",
+       "1.29",
+       "0.1",
+       "0.973"
+      ],
+      [
+       "gato",
+       "high-boost k=1",
+       "1.60",
+       "0.7",
+       "0.917"
+      ],
+      [
+       "gato",
+       "high-boost k=2",
+       "2.17",
+       "2.2",
+       "0.795"
+      ],
+      [
+       "ladrillo",
+       "high-boost k=0.5",
+       "1.37",
+       "0.0",
+       "0.966"
+      ],
+      [
+       "ladrillo",
+       "high-boost k=1",
+       "1.77",
+       "0.1",
+       "0.896"
+      ],
+      [
+       "ladrillo",
+       "high-boost k=2",
+       "2.54",
+       "2.3",
+       "0.743"
+      ]
+     ],
+     "csv": "realce.csv"
+    }
+   ],
+   "figuras": [
+    {
+     "archivo": "realce.png",
+     "pie": "astronauta: pasa altas (normalizado) y high-boost."
+    }
+   ]
+  },
+  {
+   "titulo": "5 · Ruido periódico y filtro notch",
+   "texto": "Ruido senoidal agregado: A=30 en (+0.12, +0.2), A=25 en (-0.25, +0.1). Los picos se detectan con un umbral explícito de 2,5 sobre el residuo log|F| − mediana local (ver notch.py). El notch elimina el ruido casi sin tocar el resto del espectro, mientras que el pasabajas tiene que borrar todo el detalle por encima de la frecuencia del ruido.",
+   "tablas": [
+    {
+     "columnas": [
+      "Imagen",
+      "Picos",
+      "Posiciones (u, v) c/p",
+      "PSNR entrada",
+      "PSNR notch",
+      "SSIM notch",
+      "PSNR mejor pasabajas",
+      "SSIM pasabajas"
+     ],
+     "filas": [
+      [
+       "astronauta",
+       "2",
+       "(+0.121, +0.199); (+0.250, -0.102)",
+       "19.84",
+       "31.04",
+       "0.859",
+       "24.65",
+       "0.637"
+      ],
+      [
+       "cafe",
+       "2",
+       "(+0.123, +0.199); (+0.251, -0.102)",
+       "19.64",
+       "33.18",
+       "0.930",
+       "26.03",
+       "0.696"
+      ],
+      [
+       "camara",
+       "2",
+       "(+0.250, -0.102); (+0.121, +0.199)",
+       "19.71",
+       "33.50",
+       "0.894",
+       "25.50",
+       "0.651"
+      ],
+      [
+       "cesped",
+       "2",
+       "(+0.121, +0.199); (+0.250, -0.102)",
+       "19.32",
+       "35.45",
+       "0.992",
+       "22.43",
+       "0.651"
+      ],
+      [
+       "gato",
+       "2",
+       "(+0.118, +0.199); (+0.253, -0.102)",
+       "19.34",
+       "35.78",
+       "0.973",
+       "27.56",
+       "0.779"
+      ],
+      [
+       "ladrillo",
+       "2",
+       "(+0.250, -0.102); (+0.121, +0.199)",
+       "19.31",
+       "37.48",
+       "0.986",
+       "26.03",
+       "0.721"
+      ]
+     ],
+     "csv": "notch.csv"
+    },
+    {
+     "titulo": "PSNR (dB) del notch en «astronauta» según el radio de las muescas",
+     "columnas": [
+      "",
+      "radio 0.01",
+      "radio 0.02",
+      "radio 0.03",
+      "radio 0.05"
+     ],
+     "filas": [
+      [
+       "con relleno",
+       "30.13",
+       "31.04",
+       "31.22",
+       "30.75"
+      ],
+      [
+       "sin relleno",
+       "29.31",
+       "30.48",
+       "30.80",
+       "30.47"
+      ]
+     ],
+     "csv": "notch_radio.csv"
+    }
+   ],
+   "figuras": [
+    {
+     "archivo": "notch.png",
+     "pie": "Detección de picos, filtro notch y comparación con el mejor pasabajas gaussiano."
+    }
+   ]
+  },
+  {
+   "titulo": "6 · Frecuencia vs. convolución espacial",
+   "texto": "Objetivo 3. Para un núcleo espacial dado, multiplicar las DFT con relleno a M+K−1 da exactamente la convolución lineal (diferencias de redondeo, ~10⁻¹³). El pasabajas gaussiano definido en frecuencia coincide con una convolución gaussiana de σ = 1/(2πD₀) salvo una fracción de nivel de gris; la diferencia crece con D₀ grande (σ pequeño), donde la gaussiana espacial muestreada ya no es de banda limitada. Sin relleno aparece el error de la convolución circular en los bordes.",
+   "tablas": [
+    {
+     "columnas": [
+      "Comparación",
+      "Tipo",
+      "máx |Δ| (niveles)",
+      "media |Δ|"
+     ],
+     "filas": [
+      [
+       "núcleo laplaciano",
+       "exacta",
+       "5.5e-13",
+       "5.3e-14"
+      ],
+      [
+       "núcleo sobel_x",
+       "exacta",
+       "7.1e-13",
+       "5.9e-14"
+      ],
+      [
+       "núcleo promedio_5x5",
+       "exacta",
+       "2.0e-13",
+       "2.9e-14"
+      ],
+      [
+       "núcleo gaussiano σ=2",
+       "exacta",
+       "4.5e-13",
+       "5.7e-14"
+      ],
+      [
+       "H gaussiano D₀=0.03 ↔ σ=5.31",
+       "muestreo de H",
+       "1.5e-02",
+       "3.4e-03"
+      ],
+      [
+       "H gaussiano D₀=0.05 ↔ σ=3.18",
+       "muestreo de H",
+       "9.2e-03",
+       "1.2e-03"
+      ],
+      [
+       "H gaussiano D₀=0.1 ↔ σ=1.59",
+       "muestreo de H",
+       "1.2e-02",
+       "1.4e-03"
+      ],
+      [
+       "H gaussiano D₀=0.2 ↔ σ=0.80",
+       "muestreo de H",
+       "8.0e-01",
+       "5.1e-02"
+      ],
+      [
+       "H gaussiano D₀=0.05 SIN relleno",
+       "convolución circular",
+       "1.0e+02",
+       "2.1e+00"
+      ]
+     ],
+     "csv": "equivalencia.csv"
+    }
+   ],
+   "figuras": []
+  },
+  {
+   "titulo": "7 · Blanco y negro frente a color",
+   "texto": "Error de crominancia: diferencia RMS en Cb y Cr frente a la original. Con ruido gaussiano independiente por canal, filtrar solo Y deja intacto el ruido de color, así que para suavizar conviene filtrar los tres canales. Para realzar bordes ocurre lo contrario: filtrar solo Y conserva los colores, mientras que el realce por canal satura cada canal por separado y crea bordes de color falsos.",
+   "tablas": [
+    {
+     "columnas": [
+      "Imagen",
+      "Tarea",
+      "Modo",
+      "PSNR (dB)",
+      "SSIM",
+      "Error de crominancia (RMS Cb,Cr)"
+     ],
+     "filas": [
+      [
+       "astronauta",
+       "suavizado (ruido σ)",
+       "RGB por canal",
+       "26.88",
+       "0.714",
+       "5.25"
+      ],
+      [
+       "astronauta",
+       "suavizado (ruido σ)",
+       "solo Y (YCbCr)",
+       "22.89",
+       "0.517",
+       "11.73"
+      ],
+      [
+       "astronauta",
+       "high-boost k=2",
+       "RGB por canal",
+       "20.35",
+       "0.828",
+       "5.79"
+      ],
+      [
+       "astronauta",
+       "high-boost k=2",
+       "solo Y (YCbCr)",
+       "20.44",
+       "0.826",
+       "3.35"
+      ],
+      [
+       "cafe",
+       "suavizado (ruido σ)",
+       "RGB por canal",
+       "27.33",
+       "0.689",
+       "5.50"
+      ],
+      [
+       "cafe",
+       "suavizado (ruido σ)",
+       "solo Y (YCbCr)",
+       "22.99",
+       "0.433",
+       "11.99"
+      ],
+      [
+       "cafe",
+       "high-boost k=2",
+       "RGB por canal",
+       "21.64",
+       "0.790",
+       "6.58"
+      ],
+      [
+       "cafe",
+       "high-boost k=2",
+       "solo Y (YCbCr)",
+       "21.45",
+       "0.775",
+       "4.34"
+      ],
+      [
+       "gato",
+       "suavizado (ruido σ)",
+       "RGB por canal",
+       "27.98",
+       "0.728",
+       "5.49"
+      ],
+      [
+       "gato",
+       "suavizado (ruido σ)",
+       "solo Y (YCbCr)",
+       "22.78",
+       "0.442",
+       "12.76"
+      ],
+      [
+       "gato",
+       "high-boost k=2",
+       "RGB por canal",
+       "21.92",
+       "0.793",
+       "3.32"
+      ],
+      [
+       "gato",
+       "high-boost k=2",
+       "solo Y (YCbCr)",
+       "21.90",
+       "0.797",
+       "1.71"
+      ]
+     ],
+     "csv": "color.csv"
+    }
+   ],
+   "figuras": [
+    {
+     "archivo": "color.png",
+     "pie": "astronauta: suavizado (D₀ = 0.24) y realce, por canal RGB y solo en la luminancia."
+    }
+   ]
+  }
+ ]
+}

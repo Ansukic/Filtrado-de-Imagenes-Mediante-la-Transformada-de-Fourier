@@ -1,0 +1,46 @@
+{% extends "filtrado/base.html" %}
+{% block titulo %}Experimentos · Filtrado de imágenes con Fourier{% endblock %}
+{% block contenido %}
+<section class="fila">
+  <div class="celda final" style="min-height:340px">
+    <span class="etiqueta">Experimentos · Tabla I</span>
+    <h1>Resultados de los experimentos</h1>
+  </div>
+  <div class="celda g-cielo final">
+    {% if resumen %}
+      <p class="cita">{{ resumen.imagenes|length }} imagen{{ resumen.imagenes|length|pluralize:"es" }}, {{ resumen.secciones|length }} experimentos.</p>
+      <p class="nota" style="color:rgba(0,0,0,.65);margin:0">Generado el {{ resumen.fecha }} con {{ resumen.fuente }}. Tamaño de trabajo {{ resumen.lado }} px; ruido gaussiano σ = {{ resumen.sigma }}; semilla {{ resumen.semilla }}.</p>
+    {% else %}
+      <p class="cita">Todavía no hay resultados.</p>
+      <p class="nota" style="color:rgba(0,0,0,.65);margin:0">Pon las fotografías del grupo en <code>datos/fotos/</code> y ejecuta el comando de abajo.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if not resumen %}
+  <section class="celda">
+    <pre class="comando">python manage.py experimentos</pre>
+    <p class="nota" style="margin:0">Si la carpeta está vacía se usan las imágenes de ejemplo. El comando guarda figuras, tablas CSV y un resumen en <code>resultados/</code>, que esta página muestra.</p>
+  </section>
+{% else %}
+  {% for s in resumen.secciones %}
+    <section class="celda">
+      <h2>{{ s.titulo }}</h2>
+      {% if s.texto %}<p class="lead" style="max-width:85ch">{{ s.texto }}</p>{% endif %}
+      {% for t in s.tablas %}
+        <div class="panel tabla-scroll" style="padding:.3rem 1rem; margin:1.2rem 0">
+          {% if t.titulo %}<div class="etiqueta" style="padding-top:.8rem;margin-bottom:.2rem">{{ t.titulo }}</div>{% endif %}
+          <table>
+            <thead><tr>{% for c in t.columnas %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for fila in t.filas %}<tr>{% for v in fila %}<td class="{% if not forloop.first %}num{% endif %}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+          {% if t.csv %}<p class="nota" style="margin:.6rem 0 .8rem"><a href="{{ media_url }}{{ t.csv }}">Descargar CSV</a></p>{% endif %}
+        </div>
+      {% endfor %}
+      {% for f in s.figuras %}
+        <figure class="fig"><a href="{{ media_url }}{{ f.archivo }}"><img src="{{ media_url }}{{ f.archivo }}" alt="{{ f.pie }}" loading="lazy"></a><figcaption>{{ f.pie }}</figcaption></figure>
+      {% endfor %}
+    </section>
+  {% endfor %}
+{% endif %}
+{% endblock %}

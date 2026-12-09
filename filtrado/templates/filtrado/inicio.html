@@ -1,0 +1,208 @@
+{% extends "filtrado/base.html" %}
+{% load static %}
+{% block titulo %}Cómo funciona · Filtrado de imágenes con Fourier{% endblock %}
+{% block contenido %}
+
+<section class="fila hero">
+  <div class="celda final" style="min-height:540px">
+    <span class="etiqueta">Proyecto final · Transformada de Fourier 2D</span>
+    <h1>Filtrar una imagen es multiplicar su espectro</h1>
+    <p class="lead">
+      Una fotografía es una señal bidimensional: depende de dos coordenadas espaciales en lugar del tiempo.
+      Aquí ves, paso a paso, cómo la imagen pasa al dominio de la frecuencia, se multiplica por un
+      filtro <var>H</var>(<var>u</var>,<var>v</var>) y vuelve al dominio espacial.
+    </p>
+    <div class="acciones">
+      <a class="boton gradiente" href="{% url 'filtrado:laboratorio' %}">Abrir el laboratorio →</a>
+      <a class="boton sec" href="#proceso">Ver el proceso</a>
+    </div>
+  </div>
+  <div class="pila">
+    <div class="celda g-durazno final">
+      <p class="cita">Tus fotos nunca salen del navegador: la FFT 2D corre en JavaScript y está verificada contra NumPy.</p>
+      <p class="nota" style="margin:0">Diferencia típica frente a Python: 10⁻¹³ niveles de gris</p>
+    </div>
+    <div class="celda compacta">
+      <div class="hero-vis" id="hero">
+        <figure><canvas class="img" data-hero="imagen"></canvas><figcaption>f(x, y) · imagen</figcaption></figure>
+        <figure><canvas class="img" data-hero="espectro"></canvas><figcaption>log(1 + |F(u, v)|) · espectro</figcaption></figure>
+        <figure><canvas class="img" data-hero="filtro"></canvas><figcaption>H(u, v) · pasabajas gaussiano</figcaption></figure>
+        <figure><canvas class="img" data-hero="resultado"></canvas><figcaption>g(x, y) · resultado</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="celda" id="proceso">
+  <span class="etiqueta">Paso a paso</span>
+  <h2>El proceso, en cuatro etapas</h2>
+  <p class="lead">Haz clic en cada etapa. Mueve la frecuencia de corte o cambia la transición y observa cómo cambian el filtro y el resultado.</p>
+
+  <div class="flujo" id="flujo">
+    <div class="paso activo" data-paso="0"><div class="n">01</div><h3>Imagen y relleno</h3><canvas class="img" data-c="imagen"></canvas></div>
+    <div class="paso" data-paso="1"><div class="n">02</div><h3>Espectro centrado</h3><canvas class="img" data-c="espectro"></canvas></div>
+    <div class="paso" data-paso="2"><div class="n">03</div><h3>Filtro × espectro</h3><canvas class="img" data-c="filtrado"></canvas></div>
+    <div class="paso" data-paso="3"><div class="n">04</div><h3>Transformada inversa</h3><canvas class="img" data-c="resultado"></canvas></div>
+  </div>
+
+  <div class="controles-linea">
+    <div class="chips" id="transicion-demo">
+      <button data-t="ideal">Ideal</button>
+      <button data-t="butterworth">Butterworth (n = 2)</button>
+      <button data-t="gaussiano" class="activo">Gaussiano</button>
+    </div>
+    <div class="control" style="flex:1; min-width:240px; margin:0">
+      <label for="d0-demo">Frecuencia de corte D₀ <output id="d0-demo-val">0,080 ciclos/píxel</output></label>
+      <input type="range" id="d0-demo" min="0.01" max="0.4" step="0.005" value="0.08">
+    </div>
+  </div>
+
+  <div class="panel explicacion-paso" id="explicacion">
+    <div data-texto="0">
+      <h3>1 · La imagen como señal y el relleno con ceros</h3>
+      <p>La imagen en blanco y negro es una función <var>f</var>(<var>x</var>,<var>y</var>) de <var>M</var>×<var>N</var>
+        muestras cuantizadas a 8 bits (0 a 255). Antes de transformar, se rellena con ceros hasta 2<var>M</var>×2<var>N</var>:
+        el producto en frecuencia equivale a una <em>convolución circular</em>, y sin relleno los bordes opuestos
+        de la imagen se “envuelven” y se mezclan. La zona oscura de la miniatura es ese relleno.</p>
+    </div>
+    <div data-texto="1" hidden>
+      <h3>2 · La transformada discreta de Fourier 2D</h3>
+      <div class="formula">F(u, v) = Σ<sub>x</sub> Σ<sub>y</sub> f(x, y) · e<sup>−j2π(ux/M + vy/N)</sup><span class="num">(1)</span></div>
+      <p>Es separable: se aplica la FFT a cada fila y luego a cada columna. Se centra el espectro para que la
+        frecuencia cero quede en el medio, y se muestra log(1 + |F|) porque la magnitud abarca varios órdenes de
+        magnitud. La distancia al centro <var>D</var>(<var>u</var>,<var>v</var>) es la frecuencia espacial en ciclos por
+        píxel: el borde del espectro corresponde a 0,5 ciclos/píxel, la frecuencia de Nyquist.</p>
+    </div>
+    <div data-texto="2" hidden>
+      <h3>3 · Multiplicar por el filtro</h3>
+      <div class="formula">G(u, v) = H(u, v) · F(u, v)<span class="num">(2)</span></div>
+      <p id="texto-filtro"></p>
+      <p>La miniatura muestra |<var>G</var>| = |<var>H</var>·<var>F</var>|: las frecuencias fuera del círculo de corte se
+        atenúan. Como <var>H</var> es real y simétrica respecto al centro, el resultado sigue siendo real.</p>
+    </div>
+    <div data-texto="3" hidden>
+      <h3>4 · Volver al dominio espacial</h3>
+      <p>Se aplica la transformada inversa a <var>G</var>, se descarta la parte imaginaria (solo queda error de
+        redondeo, del orden de 10<sup>−13</sup>), se recorta el relleno para volver a <var>M</var>×<var>N</var> y se ajustan los
+        valores al rango 0–255. Por el teorema de convolución, el resultado es el mismo que convolucionar la imagen
+        con la respuesta al impulso del filtro: en <a href="{% url 'filtrado:experimentos' %}">Experimentos</a> se verifica numéricamente.</p>
+      <p class="nota" id="texto-anillado"></p>
+    </div>
+  </div>
+</section>
+
+<section class="celda">
+  <span class="etiqueta">Interpretación</span>
+  <h2>Cómo leer el espectro</h2>
+  <div class="galeria" style="margin-top:1.5rem">
+    <div>
+      <div class="chips" id="patrones" style="margin-bottom:1rem"></div>
+      <div class="panel" id="texto-patron"></div>
+    </div>
+    <div class="par">
+      <figure><canvas class="img pix" id="patron-img"></canvas><figcaption>Imagen (128 × 128)</figcaption></figure>
+      <figure><canvas class="img pix" id="patron-esp"></canvas><figcaption>log(1 + |F|), centrado</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="fila">
+  <div class="celda g-lavanda final">
+    <span class="etiqueta">Muestreo</span>
+    <h2>Aliasing y moiré</h2>
+    <p>Igual que en audio, si una imagen se submuestrea sin filtrar antes, las frecuencias por encima de
+      la nueva frecuencia de Nyquist se “doblan” y aparecen patrones falsos. La placa zonal tiene
+      anillos cuya frecuencia crece con el radio.</p>
+    <p class="nota" style="color:rgba(0,0,0,.6)">El pasabajas previo (Butterworth de orden 4 con D₀ = 0,5/factor) cumple el papel del filtro antialiasing
+      que va antes de un conversor A/D: elimina los anillos que ya no se pueden representar.</p>
+    <div class="control" style="max-width:320px; margin:.5rem 0 0">
+      <label for="factor">Factor de submuestreo <output id="factor-val">×4</output></label>
+      <input type="range" id="factor" min="2" max="6" step="1" value="4">
+    </div>
+  </div>
+  <div class="celda">
+    <div class="paneles" style="grid-template-columns:1fr 1fr">
+      <figure style="grid-column:1/-1; max-width:60%; margin:0 auto"><h4>Original 256 × 256</h4><canvas class="img" id="zona-orig"></canvas></figure>
+      <figure><h4>Sin filtrar <span id="zona-n1"></span></h4><canvas class="img pix" id="zona-sin"></canvas></figure>
+      <figure><h4>Con pasabajas previo <span id="zona-n2"></span></h4><canvas class="img pix" id="zona-con"></canvas></figure>
+    </div>
+  </div>
+</section>
+
+<section class="celda">
+  <span class="etiqueta">Lo visto en el curso</span>
+  <h2>De la voz a la imagen</h2>
+  <div class="panel tabla-scroll" style="padding:.3rem 1rem; margin-top:1.2rem">
+    <table class="comparacion">
+      <thead><tr><th></th><th>Señal de voz (1D)</th><th>Imagen (2D)</th></tr></thead>
+      <tbody>
+        <tr><td>Variable</td><td>Tiempo <var>t</var></td><td>Posición (<var>x</var>, <var>y</var>) en píxeles</td></tr>
+        <tr><td>Frecuencia</td><td>Hz, una sola dirección</td><td>Ciclos/píxel en dos direcciones (<var>u</var>, <var>v</var>): la frecuencia tiene magnitud <em>y orientación</em></td></tr>
+        <tr><td>Nyquist</td><td><var>f<sub>s</sub></var> ≥ 2<var>f</var><sub>máx</sub> (8 kHz en telefonía)</td><td>0,5 ciclos/píxel por eje; el aliasing se ve como moiré o bordes dentados</td></tr>
+        <tr><td>Espectro</td><td>Curva |<var>X</var>(<var>f</var>)|</td><td>Superficie |<var>F</var>(<var>u</var>,<var>v</var>)|, que se mira como una imagen en escala logarítmica</td></tr>
+        <tr><td>Causalidad</td><td>En tiempo real el filtro solo usa muestras pasadas</td><td>Toda la imagen está disponible: se usan filtros simétricos de fase cero (<var>H</var> real)</td></tr>
+        <tr><td>Fase</td><td>El oído es poco sensible a cambios de fase moderados</td><td>La fase lleva la posición de bordes y objetos; alterarla destruye la imagen (ver abajo)</td></tr>
+        <tr><td>Gibbs</td><td>Oscilaciones en el tiempo junto a una transición</td><td>Halos o anillos visibles junto a los bordes</td></tr>
+        <tr><td>Tamaño</td><td>1 s a 8 kHz = 8 000 muestras</td><td>256 × 256 = 65 536 muestras; con relleno, 262 144</td></tr>
+        <tr><td>Calidad</td><td>SNR, inteligibilidad</td><td>MSE, PSNR y SSIM (estructura local), siempre junto a la inspección visual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fila">
+  <div class="celda">
+    <span class="etiqueta">Magnitud y fase</span>
+    <h2>La fase importa más que la magnitud</h2>
+    <p>Se reconstruye la imagen con solo una de las dos partes de su espectro. Con la magnitud y fase cero no se
+      reconoce nada; con la fase y una magnitud constante aparecen los bordes. Por eso los filtros de este proyecto
+      son reales: cambian la magnitud de cada frecuencia, pero no su fase.</p>
+    <div class="paneles" style="margin-top:1.4rem">
+      <figure><h4>Original</h4><canvas class="img" id="fase-orig"></canvas></figure>
+      <figure><h4>Solo magnitud</h4><canvas class="img" id="fase-mag"></canvas></figure>
+      <figure><h4>Solo fase</h4><canvas class="img" id="fase-fase"></canvas></figure>
+    </div>
+  </div>
+  <div class="celda">
+    <span class="etiqueta">Color</span>
+    <h2>Blanco y negro frente a color</h2>
+    <p>Filtrar cada canal RGB por separado es sencillo, pero al recortar a 0–255 cada canal de forma independiente
+      cambia el balance entre ellos y aparecen bordes de color falsos. La alternativa es pasar a YCbCr y filtrar solo
+      la luminancia <var>Y</var>, que concentra el detalle. Abajo, un high-boost fuerte (<var>k</var> = 3) de las dos maneras.</p>
+    <div class="paneles" style="margin-top:1.4rem">
+      <figure><h4>Original</h4><canvas class="img" id="color-orig"></canvas></figure>
+      <figure><h4>Por canal RGB</h4><canvas class="img" id="color-rgb"></canvas></figure>
+      <figure><h4>Solo Y</h4><canvas class="img" id="color-y"></canvas></figure>
+    </div>
+  </div>
+</section>
+
+<section class="fila tres">
+  <div class="celda g-lavanda metrica-tarjeta">
+    <span class="etiqueta">Calidad · 01</span>
+    <h3 style="font-size:1.8rem;margin:0 0 .5rem">MSE</h3>
+    <div class="formula">(1/MN) ΣΣ [f(x,y) − g(x,y)]²<span class="num">(5)</span></div>
+    <p class="nota" style="color:rgba(0,0,0,.6);margin:0">Error cuadrático medio frente a la imagen original limpia. Cero es idéntico.</p>
+  </div>
+  <div class="celda metrica-tarjeta">
+    <span class="etiqueta">Calidad · 02</span>
+    <h3 style="font-size:1.8rem;margin:0 0 .5rem">PSNR</h3>
+    <div class="formula">10 log₁₀(255² / MSE)<span class="num">(6)</span></div>
+    <p class="nota" style="margin:0">En decibeles; más alto es mejor. Por encima de unos 35 dB las diferencias suelen ser difíciles de ver.</p>
+  </div>
+  <div class="celda g-menta metrica-tarjeta">
+    <span class="etiqueta">Calidad · 03</span>
+    <h3 style="font-size:1.8rem;margin:0 0 .5rem">SSIM</h3>
+    <p style="color:rgba(0,0,0,.7);margin:0">Compara luminancia, contraste y estructura en ventanas gaussianas de 11×11 (σ = 1,5) y promedia. Vale 1 para imágenes idénticas y se acerca más a la percepción que el MSE.</p>
+  </div>
+</section>
+
+<section class="celda oscura" style="text-align:center; padding:4.5rem 2rem">
+  <h2>Prueba con tus propias fotos</h2>
+  <p class="lead" style="margin:0 auto 2rem">Carga una imagen, agrégale ruido y elimínalo con un pasabajas, un notch o realza sus bordes. Todo ocurre en tu navegador.</p>
+  <a class="boton gradiente" href="{% url 'filtrado:laboratorio' %}">Abrir el laboratorio →</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'filtrado/js/inicio.js' %}"></script>
+{% endblock %}

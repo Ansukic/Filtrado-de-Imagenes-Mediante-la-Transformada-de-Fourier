@@ -1,0 +1,69 @@
+{% extends "filtrado/base.html" %}
+{% load static %}
+{% block titulo %}Verificación · Filtrado de imágenes con Fourier{% endblock %}
+{% block contenido %}
+<section class="fila">
+  <div class="celda final" style="min-height:360px">
+    <span class="etiqueta">Verificación</span>
+    <h1>La FFT en JavaScript frente a NumPy</h1>
+    <p class="lead" style="margin-top:1rem">El laboratorio calcula todo en el navegador con una FFT escrita en JavaScript (radix-2 y Bluestein para tamaños que no son potencia de 2).
+      Esta página pide al servidor el resultado de la implementación de referencia en Python (NumPy, SciPy) para casos fijos, ejecuta el mismo
+      caso en tu navegador y compara. Solo se usan imágenes de ejemplo del servidor.</p>
+  </div>
+  <div class="celda g-menta final">
+    <ul class="checks" style="margin-bottom:2rem">
+      <li>|ΔH| &lt; 10⁻¹²</li>
+      <li>|Δ espectro log| &lt; 10⁻⁹</li>
+      <li>|Δ g| &lt; 10⁻⁸ niveles antes de cuantizar</li>
+      <li>A lo sumo 1 nivel por píxel y |ΔSSIM| &lt; 10⁻⁹</li>
+      <li>Los mismos picos detectados en el notch</li>
+    </ul>
+    <div><button class="boton" id="ejecutar">Ejecutar verificación</button> <span class="nota" id="resumen" style="color:rgba(0,0,0,.65);margin-left:.6rem"></span></div>
+  </div>
+</section>
+
+<section class="celda">
+  <div class="panel tabla-scroll" style="padding:.3rem 1rem">
+    <table>
+      <thead>
+        <tr><th>Caso</th><th class="num">máx |ΔH|</th><th class="num">máx |Δ espectro|</th><th class="num">máx |Δ g|</th>
+          <th class="num">Píxeles distintos</th><th class="num">|Δ SSIM|</th><th class="num">Picos notch</th><th class="num">Tiempo JS</th><th>Resultado</th><th></th></tr>
+      </thead>
+      <tbody id="filas">
+        {% for c in casos %}
+        <tr data-caso="{{ c.clave }}"><td>{{ c.titulo }}</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>pendiente</td><td><canvas class="img" style="width:72px"></canvas></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota" style="margin:1rem 0 0">Las diferencias restantes son de redondeo en punto flotante (≈ 10⁻¹³). La misma comparación se puede correr sin navegador con <code>node pruebas/verificar_motor.mjs</code>.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="module">
+import { compararCaso } from "{% static 'filtrado/js/comparar.js' %}";
+import { dibujarImagen } from "{% static 'filtrado/js/vista.js' %}";
+const e = (x) => x.toExponential(1);
+const URL_REF = "{% url 'filtrado:api_referencia' 'CASO' %}";
+document.getElementById("ejecutar").addEventListener("click", async (ev) => {
+  ev.target.disabled = true;
+  let ok = 0, total = 0;
+  for (const tr of document.querySelectorAll("#filas tr")) {
+    const td = tr.children;
+    td[8].textContent = "calculando…";
+    const datos = await (await fetch(URL_REF.replace("CASO", tr.dataset.caso))).json();
+    await new Promise((r) => setTimeout(r, 10));
+    const r = compararCaso(datos);
+    total++; ok += r.ok;
+    td[1].textContent = e(r.H.abs); td[2].textContent = e(r.esp.abs); td[3].textContent = e(r.crudo.abs);
+    td[4].textContent = `${r.pixDistintos} (máx ${r.pixMax})`; td[5].textContent = e(r.met.ssim);
+    td[6].textContent = r.picosIguales === null ? "—" : r.picosIguales ? `${r.picosJs.length} iguales` : "distintos";
+    td[7].textContent = `${r.ms.toFixed(0)} ms`;
+    td[8].innerHTML = r.ok ? '<span class="ok">✓ coincide</span>' : '<span class="error">✗ difiere</span>';
+    dibujarImagen(td[9].querySelector("canvas"), r.resultado.salida);
+  }
+  document.getElementById("resumen").textContent = `${ok} de ${total} casos coinciden con NumPy.`;
+  ev.target.disabled = false;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "filtrado/base.html" %}
+{% block titulo %}Acerca · Filtrado de imágenes con Fourier{% endblock %}
+{% block contenido %}
+<section class="fila">
+  <div class="celda final" style="min-height:420px">
+    <span class="etiqueta">Acerca del proyecto</span>
+    <h1>Filtrado de imágenes mediante la transformada de Fourier</h1>
+    <p class="lead" style="margin-top:1.2rem">Diseño, implementación y evaluación de filtros en el dominio de la frecuencia sobre fotografías propias, con una aplicación web que explica el proceso.</p>
+  </div>
+  <div class="pila">
+    <div class="celda g-durazno final">
+      <span class="etiqueta">Integrantes</span>
+      {% for p in integrantes %}<p class="cita" style="margin:0 0 .4rem;font-size:1.4rem">{{ p }}</p>{% endfor %}
+    </div>
+    <div class="g-holo" style="min-height:160px"></div>
+  </div>
+</section>
+
+<section class="fila tres">
+  <div class="celda g-lavanda final" style="min-height:300px">
+    <span class="etiqueta">Navegador</span>
+    <h3 style="font-size:1.5rem;margin:0 0 .6rem">Motor JavaScript</h3>
+    <p style="margin:0;color:rgba(0,0,0,.7)">FFT 2D, filtros, ruido, métricas y detección de picos en <code>static/filtrado/js/motor.js</code>. Las imágenes del usuario no salen del equipo.</p>
+  </div>
+  <div class="celda final" style="min-height:300px">
+    <span class="etiqueta">Servidor</span>
+    <h3 style="font-size:1.5rem;margin:0 0 .6rem">Django</h3>
+    <p style="margin:0;color:var(--texto-2)">Sirve las páginas y los archivos estáticos, expone la referencia en NumPy para la verificación y muestra los resultados de los experimentos.</p>
+  </div>
+  <div class="celda g-menta final" style="min-height:300px">
+    <span class="etiqueta">Referencia</span>
+    <h3 style="font-size:1.5rem;margin:0 0 .6rem">Python</h3>
+    <p style="margin:0;color:rgba(0,0,0,.7)">NumPy, SciPy y scikit-image en <code>filtrado/procesamiento/</code>, usados por <code>manage.py experimentos</code>.</p>
+  </div>
+</section>
+
+<section class="fila">
+  <div class="celda">
+    <h2>Alcance</h2>
+    <ul class="checks">
+      <li>Pasabajas ideal, Butterworth y gaussiano</li>
+      <li>Pasa altas y realce high-boost</li>
+      <li>Filtro notch para ruido periódico</li>
+      <li>Blanco y negro, luminancia YCbCr y canales RGB</li>
+      <li>MSE, PSNR y SSIM frente a la imagen limpia</li>
+    </ul>
+    <p class="nota" style="margin-top:1.5rem">Quedan fuera el filtrado adaptativo, las transformadas por bloques (DCT de JPEG) y los métodos basados en aprendizaje. Las imágenes de ejemplo vienen de <code>skimage.data</code> (CC0 o dominio público); para el informe se usan las fotografías del grupo en <code>datos/fotos/</code>.</p>
+  </div>
+  <div class="celda">
+    <h2>Referencias</h2>
+    <ul class="nota" style="font-size:.92rem;padding-left:1.1rem;margin:0">
+      <li>Cooley, J. W., &amp; Tukey, J. W. (1965). An algorithm for the machine calculation of complex Fourier series. <em>Mathematics of Computation</em>, 19(90), 297–301.</li>
+      <li>Gonzalez, R. C., &amp; Woods, R. E. (2018). <em>Digital image processing</em> (4th ed.). Pearson.</li>
+      <li>Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. <em>Nature</em>, 585, 357–362.</li>
+      <li>van der Walt, S., Schönberger, J. L., Nunez-Iglesias, J., et al. (2014). scikit-image: Image processing in Python. <em>PeerJ</em>, 2, e453.</li>
+      <li>Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. (2004). Image quality assessment: From error visibility to structural similarity. <em>IEEE Transactions on Image Processing</em>, 13(4), 600–612.</li>
+      <li>Bluestein, L. (1970). A linear filtering approach to the computation of discrete Fourier transform. <em>IEEE Transactions on Audio and Electroacoustics</em>, 18(4), 451–455.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
